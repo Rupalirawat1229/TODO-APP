@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Todo App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="badge">Advanced Todo App</p>
+        <h1>Perfect Task Manager</h1>
+        <p class="subtitle">Organize your tasks with priorities, due dates, filters, and persistence.</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="button button-secondary">Toggle Theme</button>
+      </div>
+    </header>
+
+    <section class="summary-panel">
+      <div class="summary-card">
+        <strong id="totalCount">0</strong>
+        <span>Total tasks</span>
+      </div>
+      <div class="summary-card">
+        <strong id="remainingCount">0</strong>
+        <span>Pending</span>
+      </div>
+      <div class="summary-card">
+        <strong id="completedCount">0</strong>
+        <span>Completed</span>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="control-group">
+        <label for="searchInput">Search tasks</label>
+        <input id="searchInput" type="search" placeholder="Search by title, description or category" />
+      </div>
+      <div class="control-group">
+        <label for="filterSelect">Filter</label>
+        <select id="filterSelect">
+          <option value="all">All tasks</option>
+          <option value="active">Active</option>
+          <option value="completed">Completed</option>
+          <option value="today">Due today</option>
+          <option value="overdue">Overdue</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="createdDesc">Newest first</option>
+          <option value="createdAsc">Oldest first</option>
+          <option value="dueAsc">Due soon</option>
+          <option value="dueDesc">Due later</option>
+          <option value="priorityDesc">Priority high</option>
+          <option value="priorityAsc">Priority low</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <form id="taskForm" class="card form-card">
+        <h2>Add a new task</h2>
+        <div class="field-grid">
+          <label>
+            Title<span>*</span>
+            <input id="taskTitle" type="text" placeholder="Write task title" required />
+          </label>
+          <label>
+            Category
+            <input id="taskCategory" type="text" placeholder="e.g. Work, Home, Learning" />
+          </label>
+          <label>
+            Due date
+            <input id="taskDue" type="date" />
+          </label>
+          <label>
+            Priority
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Description
+          <textarea id="taskDescription" rows="4" placeholder="Add details about your task"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="button button-primary">Add Task</button>
+          <button type="button" id="resetForm" class="button button-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tasks-panel">
+      <div class="tasks-header">
+        <h2>Task list</h2>
+        <span id="listLabel">Showing all tasks</span>
+      </div>
+      <div id="tasksList" class="tasks-list"></div>
+    </section>
+  </div>
+
+  <template id="taskTemplate">
+    <article class="task-card" draggable="true">
+      <div class="task-main">
+        <button class="task-toggle" aria-label="Toggle complete"></button>
+        <div class="task-content">
+          <div class="task-header">
+            <h3 class="task-title"></h3>
+            <span class="task-priority"></span>
+          </div>
+          <p class="task-meta"></p>
+          <p class="task-description"></p>
+        </div>
+      </div>
+      <div class="task-actions">
+        <button class="button button-small button-secondary button-edit">Edit</button>
+        <button class="button button-small button-danger button-delete">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <h2>Edit task</h2>
+      <form id="editForm" class="modal-form">
+        <label>
+          Title<span>*</span>
+          <input id="editTitle" type="text" required />
+        </label>
+        <label>
+          Category
+          <input id="editCategory" type="text" />
+        </label>
+        <label>
+          Due date
+          <input id="editDue" type="date" />
+        </label>
+        <label>
+          Priority
+          <select id="editPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>
+          Description
+          <textarea id="editDescription" rows="4"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary">Save changes</button>
+          <button type="button" id="closeModal" class="button button-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
